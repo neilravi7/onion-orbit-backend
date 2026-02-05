@@ -29,11 +29,15 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
+MAPBOX_KEY = os.getenv("MAPBOX_KEY")
 
 # Application definition
 
 PROJECT_APPS =[
     'accounts.apps.AccountsConfig',
+    'customer.apps.CustomerConfig',
+    'location.apps.LocationConfig',
+    'vendor.apps.VendorConfig',
 ]
 
 INSTALLED_APPS = [

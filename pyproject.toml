@@ -15,6 +15,7 @@ gunicorn = "^25.0.1"
 djangorestframework = "^3.16.1"
 django-cors-headers = "^4.9.0"
 djangorestframework-simplejwt = "^5.5.1"
+geocoder = "^1.38.1"
 
 
 [build-system]
