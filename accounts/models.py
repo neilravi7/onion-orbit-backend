@@ -56,6 +56,50 @@ class User(AbstractUser, PermissionsMixin, models.Model):
     
     def __unicode__(self):
         return self.id
+    
+    def get_user_email(self):
+        return self.email
+    
+    def get_user_role(self):
+        if(self.is_customer):
+            return 'customer'
+        elif(self.is_vendor):
+            return 'vendor'
+        else:
+            return None
+        
+    def get_user_address(self):
+        return [
+            {
+                "id":address.id, 
+                'address':address.address, 
+                'lat':address.lat, 
+                'long':address.long, 
+                'is_primary':address.is_primary
+            } for address in self.user_address.all()]
+    
+    def get_user_profile(self):
+        user_info = {}
+        if self.is_customer:
+            user_info['id'] = self.id
+            user_info['customer_id'] = self.user_as_customer.id
+            user_info['name'] = self.user_as_customer.name
+            user_info['email'] = self.email
+            user_info['user_role'] = self.get_user_role()
+            user_info['address'] = self.get_user_address()
+        else:
+            user_info['id'] = self.id
+            user_info['vendor_id'] = self.user_as_vendor.id
+            user_info['name'] = self.user_as_vendor.name
+            user_info['email'] = self.email
+            user_info['user_role'] = self.get_user_role()
+            user_info['address'] = self.get_user_address()
+        return user_info
+
+        
+
+    
+
 
     
 

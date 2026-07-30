@@ -6,8 +6,9 @@ from uuid import uuid4
 # Create your models here.
 class Address(models.Model):
     id = models.UUIDField(default=uuid4, primary_key=True, editable=False)
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, null=True, blank=True)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, related_name='user_address', on_delete=models.CASCADE, null=True, blank=True)
     address = models.TextField(null=True, blank=True)
+    is_primary = models.BooleanField(default=False, null=True, blank=True)
     lat = models.FloatField(null=True, blank=True)
     long = models.FloatField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)

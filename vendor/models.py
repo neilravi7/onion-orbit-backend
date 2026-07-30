@@ -1,6 +1,7 @@
 from django.db import models
 from django.conf import settings
 from uuid import uuid4
+from django.contrib.postgres.fields import ArrayField
 
 
 class Vendor(models.Model):
@@ -13,9 +14,10 @@ class Vendor(models.Model):
     restaurant_image = models.URLField(max_length=500, null=True, blank=True)
     is_active = models.BooleanField(default=True)
     is_approve = models.BooleanField(default=True)
-    rating = models.IntegerField(default=1, null=True, blank=True)
+    rating = models.DecimalField(max_digits=10, default=1, decimal_places=2, null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    cuisine_type = ArrayField(models.CharField(max_length=500), blank=True, null=True)
 
     class Meta:
         db_table = 'vendor'
